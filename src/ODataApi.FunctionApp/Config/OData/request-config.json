@@ -1,0 +1,92 @@
+{
+  "ServiceConfig": {
+    "EnforcedIssuers": [
+      "external"
+    ],
+    "Systems": {
+      "Dataverse": {
+        "Service": "OData",
+        "BaseUrlSetting": "DataverseUrl",
+        "ScopeSetting": "DataverseScope",
+        "TenantIdSetting": "DataverseTenantId",
+        "ClientIdSetting": "DataverseClientId",
+        "ClientSecretSetting": "DataverseClientSecret"
+      }
+    },
+    "Operations": {
+      "listAccounts": {
+        "System": "Dataverse",
+        "Scope": {
+          "Account": "accountid"
+        },
+        "Permissions": [
+          "accounts.read"
+        ],
+        "OData": {
+          "Request": {
+            "EntitySet": "accounts",
+            "Filter": {
+              "accountIds": "accountid eq {guid}",
+              "parentAccountId": "_parentaccountid_value eq {guid}",
+              "search": "contains(name,{text}) or contains(accountnumber,{text})"
+            },
+            "OrderBy": [
+              "name asc",
+              "accountid asc"
+            ]
+          }
+        }
+      },
+      "listContacts": {
+        "System": "Dataverse",
+        "Scope": {
+          "Account": "_parentcustomerid_value"
+        },
+        "Permissions": [
+          "contacts.read"
+        ],
+        "OData": {
+          "Request": {
+            "EntitySet": "contacts",
+            "Filter": {
+              "accountIds": "_parentcustomerid_value eq {guid}",
+              "email": "emailaddress1 eq {text}",
+              "search": "contains(fullname,{text}) or contains(emailaddress1,{text})"
+            },
+            "OrderBy": [
+              "lastname asc",
+              "firstname asc",
+              "contactid asc"
+            ]
+          }
+        }
+      },
+      "listTasks": {
+        "System": "Dataverse",
+        "Scope": {
+          "Account": "_regardingobjectid_value"
+        },
+        "Permissions": [
+          "tasks.read"
+        ],
+        "OData": {
+          "Request": {
+            "EntitySet": "tasks",
+            "Filter": {
+              "accountIds": "_regardingobjectid_value eq {guid}",
+              "state": "statecode eq {code}",
+              "priority": "prioritycode eq {code}",
+              "dueFrom": "scheduledend ge {day}",
+              "dueTo": "scheduledend lt {nextDay}",
+              "search": "contains(subject,{text}) or contains(description,{text})"
+            },
+            "OrderBy": [
+              "scheduledend desc",
+              "activityid asc"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "name": "odata-api-template",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Contract-first service-config template for OData / Dynamics 365 APIs on Azure Functions.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "functions:generate": "node scripts/functions-template.mjs generate",
+    "functions:check": "node scripts/functions-template.mjs check",
+    "functions:build": "dotnet build src/ODataApi.FunctionApp",
+    "functions:test": "dotnet test tests/ODataApi.FunctionApp.Tests",
+    "docs:build": "node scripts/build-site.mjs",
+    "validate": "npm run functions:check && npm run functions:test"
+  },
+  "devDependencies": {
+    "yaml": "^2.9.0"
+  }
+}

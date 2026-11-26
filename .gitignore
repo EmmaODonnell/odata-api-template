@@ -1,0 +1,8 @@
+node_modules/
+site/
+.tmp/
+bin/
+obj/
+*.user
+.vs/
+local.settings.json

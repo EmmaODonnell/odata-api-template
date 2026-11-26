@@ -1,0 +1,46 @@
+{
+  "ServiceConfig": {
+    "Operations": {
+      "listAccounts": {
+        "OData": {
+          "Response": {
+            "Transform": {
+              "address.countryCode": "CountryCode"
+            }
+          }
+        }
+      },
+      "listTasks": {
+        "Values": {
+          "state": {
+            "open": [
+              0
+            ],
+            "closed": [
+              1,
+              2
+            ]
+          },
+          "priority": {
+            "low": [
+              0
+            ],
+            "normal": [
+              1
+            ],
+            "high": [
+              2
+            ]
+          }
+        },
+        "OData": {
+          "Response": {
+            "Default": {
+              "description": ""
+            }
+          }
+        }
+      }
+    }
+  }
+}

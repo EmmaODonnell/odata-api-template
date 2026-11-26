@@ -1,0 +1,42 @@
+[
+  {
+    "method": "GET",
+    "path": "/health",
+    "route": "health",
+    "operationId": "getHealth",
+    "contractHash": "sha256:2f647c0ec8b8b9933e0aa060bb30748e9f448aaa4eaf1202100b2bef758618f8",
+    "functionName": "GetHealth",
+    "pathParameters": [],
+    "summary": "Get API health"
+  },
+  {
+    "method": "GET",
+    "path": "/accounts",
+    "route": "accounts",
+    "operationId": "listAccounts",
+    "contractHash": "sha256:ccd7bab7fbfae29eebe5fc0b905b9779a1d84d1c648a19c853d3ccefd0d8b9c7",
+    "functionName": "ListAccounts",
+    "pathParameters": [],
+    "summary": "List accounts"
+  },
+  {
+    "method": "GET",
+    "path": "/contacts",
+    "route": "contacts",
+    "operationId": "listContacts",
+    "contractHash": "sha256:7f4b285c61259a7a806773b7d86153403daff070ea8b8c3428ad867a4b16ef8e",
+    "functionName": "ListContacts",
+    "pathParameters": [],
+    "summary": "List contacts"
+  },
+  {
+    "method": "GET",
+    "path": "/tasks",
+    "route": "tasks",
+    "operationId": "listTasks",
+    "contractHash": "sha256:6524338454a38bb9dfe6d3e2c2fc78edd2b7ec349910b92f10ff73ce1a01fa82",
+    "functionName": "ListTasks",
+    "pathParameters": [],
+    "summary": "List tasks"
+  }
+]

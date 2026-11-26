@@ -1,0 +1,20 @@
+{
+  "navigation": {
+    "routes": {
+      "/": {
+        "type": "openapi",
+        "title": "OData API Template",
+        "url": "./openapi/odata-api.yaml",
+        "config": {
+          "layout": "modern",
+          "documentDownloadType": "both",
+          "hideClientButton": true,
+          "hideModels": true
+        }
+      }
+    }
+  },
+  "siteConfig": {
+    "theme": "default"
+  }
+}
